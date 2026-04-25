@@ -1,9 +1,10 @@
 import { ArrowLeft, Printer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import api from "../api/axios";
+import api from "../services/api";
 import Loading from "../components/Loading";
 import Receipt from "../components/Receipt";
+import { downloadReceiptPdf } from "../services/receiptPdf";
 
 const SaleDetails = () => {
   const { id } = useParams();
@@ -32,6 +33,9 @@ const SaleDetails = () => {
         </button>
       </div>
       <Receipt sale={sale} />
+      <button className="w-full rounded-lg bg-brand px-4 py-3 font-semibold text-white hover:bg-[#663224]" onClick={() => downloadReceiptPdf(sale)} type="button">
+        Download PDF receipt
+      </button>
     </div>
   );
 };

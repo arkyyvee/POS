@@ -6,8 +6,9 @@ const Receipt = ({ sale }) => {
   return (
     <div id="receipt-print" className="rounded-lg border border-slate-200 bg-white p-5 text-sm text-slate-700">
       <div className="border-b border-dashed border-slate-300 pb-4 text-center">
-        <h3 className="text-lg font-bold text-slate-950">CornerTill POS</h3>
-        <p>Receipt {sale.receiptNumber}</p>
+        <h3 className="text-lg font-bold text-slate-950">BeanPOS</h3>
+        <p>Order {sale.receiptNumber}</p>
+        <p>{sale.orderType || "Dine-in"}</p>
         <p>{formatDate(sale.createdAt)}</p>
       </div>
       <div className="space-y-3 py-4">
@@ -49,6 +50,7 @@ const Receipt = ({ sale }) => {
           <span>{formatCurrency(sale.change)}</span>
         </div>
       </div>
+      <p className="mt-5 text-center text-xs font-semibold text-brand">Thank you for visiting BeanPOS Cafe.</p>
     </div>
   );
 };

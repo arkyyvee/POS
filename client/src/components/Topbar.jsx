@@ -17,7 +17,7 @@ const Topbar = ({ onMenu }) => {
         </button>
         <div className="hidden w-80 items-center rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
           <Search className="h-4 w-4 text-slate-400" />
-          <span className="ml-2 text-sm text-slate-400">Search products and receipts</span>
+          <span className="ml-2 text-sm text-slate-400">Search menu items and receipts</span>
         </div>
       </div>
       <div className="flex items-center gap-3">

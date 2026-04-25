@@ -1,9 +1,9 @@
 const StatCard = ({ icon: Icon, label, value, tone = "brand" }) => {
   const toneClass = {
-    brand: "bg-teal-50 text-brand",
+    brand: "bg-orange-50 text-brand",
     coral: "bg-rose-50 text-coral",
     amber: "bg-amber-50 text-amber-700",
-    blue: "bg-sky-50 text-sky-700"
+    blue: "bg-emerald-50 text-sage"
   }[tone];
 
   return (

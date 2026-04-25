@@ -1,197 +1,146 @@
-# CornerTill POS System
+# BeanPOS
 
-CornerTill is a complete full-stack Point of Sale system for a small cafe, canteen, convenience store, or retail shop. It includes authentication, inventory management, checkout, receipts, sales history, dashboard analytics, seed data, and a polished responsive admin interface.
+BeanPOS is a modern cafe-focused Point of Sale system for small coffee shops, canteens, and neighborhood cafes. It includes admin login, menu item management with pictures, dine-in/takeout checkout, sales history, receipts, and PDF receipt downloads.
 
 ## Features
 
-- JWT login and registration
-- Password hashing with bcrypt
-- Protected dashboard routes
-- Sales, product, order, and low-stock dashboard cards
-- Product CRUD with SKU duplicate checks
-- Searchable product catalog
-- Low-stock indicators and alerts
-- POS checkout cart with quantity controls
-- Subtotal, discount, tax, total, payment method, amount paid, and change calculation
-- Stock reduction after successful sale
-- Sales history with date filtering
-- Receipt detail page with print support
-- Loading states, empty states, modals, tables, cards, and mobile sidebar navigation
-- Seed script with demo admin and sample products
+- Admin register and login with JWT authentication
+- Cafe dashboard with sales, orders, menu item count, and low-stock alerts
+- Menu item management for Coffee, Non-Coffee, Pastries, Meals, and Add-ons
+- Add, edit, preview, replace, or remove item pictures
+- POS checkout with cart quantity controls
+- Dine-in and takeout order option
+- Cash, GCash, and Card payment methods
+- Receipt generation with print and PDF download
+- Sales history with date filters
+- Responsive sidebar layout for desktop, tablet, and mobile
 
 ## Tech Stack
 
 - Frontend: React, Vite, React Router
-- Styling: Tailwind CSS, Lucide React icons
+- Styling: Tailwind CSS, Lucide icons
 - Backend: Node.js, Express.js
 - Database: MongoDB with Mongoose
 - Authentication: JWT and bcrypt
-- API: RESTful JSON API
 
-## Folder Structure
+## Install
 
-```text
-pos-system/
-  README.md
-  package.json
-  .gitignore
-  server/
-    .env
-    .env.example
-    package.json
-    src/
-      app.js
-      server.js
-      config/db.js
-      middleware/
-      models/
-      controllers/
-      routes/
-      seed/seedProducts.js
-  client/
-    .env
-    .env.example
-    package.json
-    index.html
-    vite.config.js
-    tailwind.config.js
-    postcss.config.js
-    src/
-      api/
-      components/
-      context/
-      pages/
-      utils/
+From the project root:
+
+```bash
+npm install
+npm install --prefix server
+npm install --prefix client
 ```
 
-## Prerequisites
-
-- Node.js 18 or newer
-- MongoDB running locally, or a MongoDB Atlas connection string
-
-## Installation
-
-Install all dependencies from the project root:
+Or install everything with:
 
 ```bash
 npm run install:all
 ```
 
-If you want the root `npm run dev` command, also install the root dependency:
-
-```bash
-npm install
-```
-
 ## Environment Variables
 
-Backend: `server/.env`
+Create or update `server/.env`:
 
 ```env
 PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/pos_system
-JWT_SECRET=local_development_secret_change_before_production
+MONGO_URI=mongodb://127.0.0.1:27017/beanpos
+JWT_SECRET=change_this_to_a_long_random_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
 
-Frontend: `client/.env`
+Create or update `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
-## Seed Demo Data
+## Run Locally
 
-Make sure MongoDB is running, then run:
+Start MongoDB first. If you use local MongoDB, make sure it is running on:
+
+```text
+mongodb://127.0.0.1:27017
+```
+
+Seed demo menu items and the demo admin:
 
 ```bash
 npm run seed
 ```
 
-Demo admin login:
-
-```text
-Email: admin@pos.local
-Password: password123
-```
-
-## Run Locally
-
-From the project root, run both apps:
-
-```bash
-npm run dev
-```
-
-Or run them separately:
+Run the backend:
 
 ```bash
 npm run server
+```
+
+Run the frontend in another terminal:
+
+```bash
 npm run client
 ```
 
-Frontend URL:
+View BeanPOS on your laptop:
 
 ```text
-http://localhost:5173
+Frontend: http://localhost:5173
+Backend:  http://localhost:5000
 ```
 
-Backend URL:
+Demo login after seeding:
 
 ```text
-http://localhost:5000
+Email: admin@beanpos.local
+Password: password123
 ```
 
-## API Endpoints Overview
-
-Authentication:
-
-- `POST /api/auth/register` - create admin account
-- `POST /api/auth/login` - login and receive JWT
-- `GET /api/auth/me` - get logged-in profile
-
-Products:
-
-- `GET /api/products` - list products
-- `POST /api/products` - create product
-- `PUT /api/products/:id` - update product
-- `DELETE /api/products/:id` - soft delete product
-
-Sales:
-
-- `GET /api/sales` - list sales, supports `from` and `to` query params
-- `POST /api/sales` - checkout and create sale
-- `GET /api/sales/:id` - view transaction details
-
-Dashboard:
-
-- `GET /api/dashboard/stats` - totals, low stock items, recent transactions, sales trend
-
-Protected endpoints require:
+## Project Structure
 
 ```text
-Authorization: Bearer <token>
+beanpos/
+  client/
+    src/
+      assets/
+      components/
+      context/
+      pages/
+      services/
+      utils/
+  server/
+    config/
+    controllers/
+    middleware/
+    models/
+    routes/
+    seed/
+    utils/
+    app.js
+    server.js
+  README.md
+  package.json
 ```
 
-## Screenshots
+## Manual GitHub Push
 
-Add screenshots here after running the app:
+Do not run these until you are ready to publish your project:
 
-- Login screen
-- Dashboard
-- Product management
-- POS checkout
-- Receipt
-- Sales history
+```bash
+git status
+git add .
+git commit -m "Update BeanPOS cafe POS system"
+git branch -M main
+git remote add origin <repository-url>
+git push -u origin main
+```
 
-## Future Improvements
+## Notes and Future Improvements
 
-- Role-based permissions for cashiers and managers
-- Barcode scanner support
-- Receipt PDF export
-- Product images
-- Void/refund workflow
-- Offline-first checkout queue
-- Unit and integration tests
-- Deployment guide for Render, Railway, or Vercel
+- Add cashier and manager roles
+- Add barcode or QR scanning
+- Add kitchen order tickets
+- Add real file upload storage for production
+- Add inventory reports and best-selling item charts
+- Add automated tests

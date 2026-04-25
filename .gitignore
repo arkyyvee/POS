@@ -3,7 +3,13 @@ node_modules
 .env.local
 dist
 build
+uploads
+logs
+*.log
+*.out
+*.err
 coverage
 npm-debug.log*
 .DS_Store
+.vscode
 Thumbs.db

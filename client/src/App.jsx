@@ -4,7 +4,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import POS from "./pages/POS";
-import Products from "./pages/Products";
+import MenuItems from "./pages/MenuItems";
 import Register from "./pages/Register";
 import SaleDetails from "./pages/SaleDetails";
 import Sales from "./pages/Sales";
@@ -22,7 +22,8 @@ const App = () => (
       }
     >
       <Route index element={<Dashboard />} />
-      <Route path="/products" element={<Products />} />
+      <Route path="/menu-items" element={<MenuItems />} />
+      <Route path="/products" element={<Navigate to="/menu-items" replace />} />
       <Route path="/pos" element={<POS />} />
       <Route path="/sales" element={<Sales />} />
       <Route path="/sales/:id" element={<SaleDetails />} />

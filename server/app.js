@@ -3,7 +3,7 @@ import express from "express";
 import morgan from "morgan";
 import authRoutes from "./routes/authRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
-import productRoutes from "./routes/productRoutes.js";
+import menuItemRoutes from "./routes/menuItemRoutes.js";
 import saleRoutes from "./routes/saleRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
@@ -15,15 +15,17 @@ app.use(
     credentials: true
   })
 );
-app.use(express.json());
+
+app.use(express.json({ limit: "6mb" }));
 app.use(morgan("dev"));
 
 app.get("/", (_req, res) => {
-  res.json({ message: "POS System API is running" });
+  res.json({ message: "BeanPOS API is running" });
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/products", productRoutes);
+app.use("/api/menu-items", menuItemRoutes);
+app.use("/api/products", menuItemRoutes);
 app.use("/api/sales", saleRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 

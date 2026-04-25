@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 
 const saleItemSchema = new mongoose.Schema(
   {
-    product: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },
+    menuItem: { type: mongoose.Schema.Types.ObjectId, ref: "MenuItem", required: true },
     name: { type: String, required: true },
     sku: { type: String, required: true },
     price: { type: Number, required: true, min: 0 },
@@ -15,6 +15,7 @@ const saleItemSchema = new mongoose.Schema(
 const saleSchema = new mongoose.Schema(
   {
     receiptNumber: { type: String, required: true, unique: true },
+    orderType: { type: String, enum: ["Dine-in", "Takeout"], default: "Dine-in" },
     cashier: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     items: [saleItemSchema],
     subtotal: { type: Number, required: true, min: 0 },

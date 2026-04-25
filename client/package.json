@@ -1,5 +1,5 @@
 {
-  "name": "pos-system-client",
+  "name": "beanpos-client",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,6 @@
     "@vitejs/plugin-react": "^4.3.4",
     "axios": "1.6.8",
     "lucide-react": "^0.468.0",
-    "pos-system": "file:..",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.1"

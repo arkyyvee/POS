@@ -1,7 +1,7 @@
 import { Eye, Filter, ReceiptText } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import api from "../api/axios";
+import api from "../services/api";
 import EmptyState from "../components/EmptyState";
 import Loading from "../components/Loading";
 import { formatCurrency, formatDate } from "../utils/currency";
@@ -25,7 +25,7 @@ const Sales = () => {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-950">Sales</h1>
-        <p className="text-sm text-slate-500">Review transaction history and receipts.</p>
+        <p className="text-sm text-slate-500">Review cafe orders, receipt details, and payment history.</p>
       </div>
       <div className="grid gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm md:grid-cols-[1fr_1fr_auto]">
         <input className="rounded-lg border border-slate-200 px-3 py-2.5" onChange={(event) => setFilters({ ...filters, from: event.target.value })} type="date" value={filters.from} />
@@ -42,8 +42,9 @@ const Sales = () => {
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="bg-slate-50 text-slate-500">
               <tr>
-                <th className="px-5 py-3">Receipt</th>
+                <th className="px-5 py-3">Order</th>
                 <th>Items</th>
+                <th>Type</th>
                 <th>Payment</th>
                 <th>Date</th>
                 <th>Total</th>
@@ -60,6 +61,7 @@ const Sales = () => {
                     </span>
                   </td>
                   <td>{sale.items.length}</td>
+                  <td>{sale.orderType || "Dine-in"}</td>
                   <td>{sale.paymentMethod}</td>
                   <td>{formatDate(sale.createdAt)}</td>
                   <td className="font-bold">{formatCurrency(sale.total)}</td>
